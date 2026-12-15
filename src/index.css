@@ -44,6 +44,8 @@ button, input { font: inherit; color: inherit; }
   position: relative;
 }
 .screen--list { height: min(780px, calc(100vh - 48px)); }
+.screen--start { min-height: 0; align-self: center; }
+.screen--start .push-bottom { margin-top: 32px; }
 .push-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 
 /* 버튼 */
@@ -176,6 +178,7 @@ button, input { font: inherit; color: inherit; }
     padding: calc(20px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
   }
   .screen--list { height: 100vh; height: 100dvh; }
+  .screen--start { min-height: 100vh; min-height: 100dvh; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -44,13 +44,13 @@ export function StartScreen({ onStart, onRanking }: Props) {
   };
 
   return (
-    <main className="screen">
+    <main className="screen screen--start">
       <header className="exam-head">
         <span className="serif" style={{ fontSize: 13, letterSpacing: '0.2em' }}>제 1 회</span>
         <h1>상식 모의고사</h1>
       </header>
 
-      <form onSubmit={submit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: 1 }}>
+      <form onSubmit={submit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <span className="section-title" id="subject-label">선택 과목{PLAYABLE.length > 1 && <small> (하나만 표기)</small>}</span>
           <div className="omr-list" role="radiogroup" aria-labelledby="subject-label">
