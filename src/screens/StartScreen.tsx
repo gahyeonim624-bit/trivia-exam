@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CATEGORIES, CATEGORY_LABEL, loadCategory, saveCategory } from '../game/category';
+import { CATEGORY_LABEL, PLAYABLE, loadCategory, saveCategory } from '../game/category';
 import type { Category } from '../game/types';
 import { claimNickname } from '../lib/ranking';
 import { HOWTO_SKIP_KEY, HowToDialog } from './HowToDialog';
@@ -52,9 +52,9 @@ export function StartScreen({ onStart, onRanking }: Props) {
 
       <form onSubmit={submit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: 1 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span className="section-title" id="subject-label">선택 과목 <small>(하나만 표기)</small></span>
+          <span className="section-title" id="subject-label">선택 과목{PLAYABLE.length > 1 && <small> (하나만 표기)</small>}</span>
           <div className="omr-list" role="radiogroup" aria-labelledby="subject-label">
-            {CATEGORIES.map((c, i) => (
+            {PLAYABLE.map((c, i) => (
               <button key={c} type="button" role="radio" aria-checked={category === c} className="omr" onClick={() => pick(c)}>
                 <span className="no">{NUMS[i]}</span>
                 <span className="bubble" aria-hidden="true" />

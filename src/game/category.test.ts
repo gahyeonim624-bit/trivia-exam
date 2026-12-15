@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CATEGORIES, CATEGORY_LABEL, questionsFor } from './category';
 import type { Question } from './types';
 
@@ -16,5 +16,19 @@ describe('categories', () => {
   });
   it('random gets every subject', () => {
     expect(questionsFor('random', bank)).toHaveLength(bank.length);
+  });
+});
+
+describe('플레이 가능한 과목', () => {
+  it('지금은 랜덤만 연다', async () => {
+    const { PLAYABLE } = await import('./category');
+    expect(PLAYABLE).toEqual(['random']);
+  });
+  it('예전에 고른 과목이 저장돼 있어도 랜덤으로 시작한다', async () => {
+    const { loadCategory } = await import('./category');
+    const store: Record<string, string> = { 'trivia-exam:category': 'history' };
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store[k] ?? null, setItem: () => {} });
+    expect(loadCategory()).toBe('random');
+    vi.unstubAllGlobals();
   });
 });

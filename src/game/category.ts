@@ -16,9 +16,12 @@ export function questionsFor(category: Category, bank: Question[]): Question[] {
   return category === 'random' ? bank : bank.filter((q) => q.subject === category);
 }
 
+/** 지금 열려 있는 과목. 다른 과목을 다시 열려면 여기에 추가하면 된다. */
+export const PLAYABLE: Category[] = ['random'];
+
 const KEY = 'trivia-exam:category';
 export const loadCategory = (): Category => {
   const v = localStorage.getItem(KEY);
-  return CATEGORIES.includes(v as Category) ? (v as Category) : 'history';
+  return PLAYABLE.includes(v as Category) ? (v as Category) : PLAYABLE[0];
 };
 export const saveCategory = (c: Category) => localStorage.setItem(KEY, c);
