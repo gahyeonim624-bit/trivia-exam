@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fdfcf8" />
+    <meta name="description" content="한국사·사자성어·세계 지리·예술·스포츠 상식 퀴즈. 세 번 틀리기 전까지 몇 문제나 맞힐 수 있을까요?" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@400;700;900&display=block" rel="stylesheet" />
+    <title>상식 모의고사</title>
+  </head>
+  <body>
+    <div id="root">
+      <!-- 글꼴을 받는 동안 보여주는 연필 (React가 그리면 사라짐) -->
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#d2332b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-label="불러오는 중" role="img" style="animation:spin 1.6s linear infinite">
+          <path d="M4 20l4-1 11-11-3-3L5 16z M14 7l3 3"/>
+        </svg>
+      </div>
+    </div>
+    <style>body{margin:0;background:#e4e2dc}@keyframes spin{to{transform:rotate(360deg)}}</style>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
