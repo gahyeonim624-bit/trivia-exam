@@ -34,3 +34,25 @@ describe('question bank', () => {
     expect(new Set(QUESTIONS.map((q) => normalize(q.q))).size).toBe(QUESTIONS.length);
   });
 });
+
+describe('모음 완화 후 충돌 없음', () => {
+  it('ㅐ/ㅔ 등을 같게 봐도 서로 다른 문제의 정답이 겹치지 않는다', async () => {
+    const { foldAnswer } = await import('../game/text');
+    // 모음 완화 때문에 새로 생긴 충돌만 본다 (원래부터 같은 표기 '태조' 등은 제외)
+    const seen = new Map<string, { id: string; norm: string }[]>();
+    const clashes: string[] = [];
+    for (const q of QUESTIONS) {
+      for (const a of q.answers) {
+        const k = foldAnswer(a);
+        const norm = normalize(a);
+        const list = seen.get(k) ?? [];
+        for (const o of list) {
+          if (o.id !== q.id && o.norm !== norm) clashes.push(`${o.id}(${o.norm}) ↔ ${q.id}(${norm})`);
+        }
+        list.push({ id: q.id, norm });
+        seen.set(k, list);
+      }
+    }
+    expect(clashes).toEqual([]);
+  });
+});

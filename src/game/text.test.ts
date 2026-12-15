@@ -39,3 +39,22 @@ describe('isCorrect', () => {
     for (const a of ['', '   ', '이순', '세종대왕']) expect(isCorrect(a, q), a).toBe(false);
   });
 });
+
+describe('헷갈리는 모음 (ㅐ/ㅔ 등)', () => {
+  const q = { id: 'art-011', subject: 'art' as const, tier: 1 as const, q: '', answers: ['생텍쥐페리'] };
+  it('ㅐ/ㅔ, ㅒ/ㅖ, ㅙ/ㅚ/ㅞ 를 같은 글자로 본다', () => {
+    expect(isCorrect('생택쥐페리', q)).toBe(true);
+    expect(isCorrect('셍텍쥐패리', q)).toBe(true);
+    expect(isCorrect('생텍쥐피리', q)).toBe(false);
+    const q2 = { ...q, answers: ['외골수'] };
+    expect(isCorrect('왜골수', q2)).toBe(true);
+    expect(isCorrect('웨골수', q2)).toBe(true);
+    const q3 = { ...q, answers: ['예술'] };
+    expect(isCorrect('얘술', q3)).toBe(true);
+  });
+  it('받침은 그대로 유지한다', () => {
+    const q4 = { ...q, answers: ['백제'] };
+    expect(isCorrect('벡재', q4)).toBe(true);
+    expect(isCorrect('배제', q4)).toBe(false);
+  });
+});
