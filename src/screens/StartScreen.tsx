@@ -48,7 +48,6 @@ export function StartScreen({ onStart, onRanking }: Props) {
       <header className="exam-head">
         <span className="serif" style={{ fontSize: 13, letterSpacing: '0.2em' }}>제 1 회</span>
         <h1>상식 모의고사</h1>
-        <span className="sub">세 번 틀리면 시험 종료 · 초성 힌트 7회</span>
       </header>
 
       <form onSubmit={submit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: 1 }}>

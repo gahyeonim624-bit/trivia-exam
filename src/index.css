@@ -78,8 +78,8 @@ button, input { font: inherit; color: inherit; }
 .omr .no { font-family: var(--serif); width: 18px; color: var(--ink-soft); }
 .omr .bubble { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--red); flex: none; }
 .omr[aria-checked='true'] .bubble { background: var(--ink); border-color: var(--ink); }
-.omr .name { font-weight: 700; }
-.omr .desc { margin-left: auto; font-size: 12px; color: var(--ink-mute); }
+.omr .name { font-weight: 700; line-height: 1; transform: translateY(-1.5px); }
+.omr .desc { line-height: 1; transform: translateY(-1px); margin-left: auto; font-size: 12px; color: var(--ink-mute); }
 .name-box { display: flex; border: 1.5px solid var(--ink); height: 50px; }
 .name-box label { width: 76px; flex: none; display: flex; align-items: center; justify-content: center; border-right: 1.5px solid var(--ink); font-family: var(--serif); font-weight: 700; background: var(--paper-2); }
 .name-box input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 17px; padding: 0 12px; outline: none; }
