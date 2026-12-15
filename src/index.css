@@ -76,7 +76,7 @@ button, input { font: inherit; color: inherit; }
 }
 .omr:last-child { border-bottom: 0; }
 .omr .no { font-family: var(--serif); width: 18px; color: var(--ink-soft); }
-.omr .bubble { width: 20px; height: 28px; border-radius: 50%; border: 1.5px solid var(--red); flex: none; }
+.omr .bubble { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--red); flex: none; }
 .omr[aria-checked='true'] .bubble { background: var(--ink); border-color: var(--ink); }
 .omr .name { font-weight: 700; }
 .omr .desc { margin-left: auto; font-size: 12px; color: var(--ink-mute); }
